@@ -44,13 +44,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])
         ->name('tasks.destroy');
 
-    Route::resource('customers', CustomerController::class)->only([
-        'index', 'create', 'store', 'edit', 'update', 'destroy',
-    ]);
-
-    Route::resource('users', UserController::class)->only([
-        'index', 'create', 'store', 'edit', 'update', 'destroy',
-    ]);
+    Route::resource('customers', CustomerController::class);
+    Route::resource('users', UserController::class);
 });
 
 if (file_exists(__DIR__.'/auth.php')) {

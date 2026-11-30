@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -35,6 +36,11 @@ class UserController extends Controller
 
         return redirect()->route('users.index')
             ->with('success', 'User created successfully.');
+    }
+
+    public function show(User $user)
+    {
+        return view('users.show', compact('user'));
     }
 
     public function edit(User $user)
@@ -94,12 +100,14 @@ class UserController extends Controller
             ],
         ]);
 
-        // Store only the prepared image path in the database.
         unset($validated['avatar']);
 
+        // Map the form's full_name field to Laravel's standard name field.
         $validated['name'] = $validated['full_name'];
 
-        if (!$request->filled('password')) {
+        if ($request->filled('password')) {
+            $validated['password'] = Hash::make($validated['password']);
+        } else {
             unset($validated['password']);
         }
 
@@ -125,7 +133,6 @@ class UserController extends Controller
             throw $exception;
         }
 
-        // Remove the previous picture after saving its replacement.
         if ($newAvatar && $oldAvatar) {
             Storage::disk('public')->delete($oldAvatar);
         }

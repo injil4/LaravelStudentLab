@@ -34,6 +34,11 @@ class CustomerController extends Controller
             ->with('success', 'Customer created successfully.');
     }
 
+    public function show(Customer $customer)
+    {
+        return view('customers.show', compact('customer'));
+    }
+
     public function edit(Customer $customer)
     {
         return view('customers.form', compact('customer'));
